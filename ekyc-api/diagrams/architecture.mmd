@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph "Client Layer"
+        Mobile[Mobile App<br/>iOS/Android]
+        Web[Web Browser]
+    end
+
+    subgraph "API Layer (Controller)"
+        POST["POST /api/v1/ekyc/registrations<br/>RegistrationController"]
+        GET["GET /api/v1/ekyc/registrations/{id}<br/>RegistrationController"]
+    end
+
+    subgraph "Service Layer (Business Logic)"
+        Service["RegistrationService<br/>(Interface)"]
+        Impl["RegistrationServiceImpl<br/>(Implementation)"]
+        Valid["Validation<br/>@Valid + Custom Annotations"]
+        Exception["GlobalExceptionHandler<br/>@ControllerAdvice"]
+    end
+
+    subgraph "Data Access Layer"
+        Repo["AccountRegistrationRepository<br/>(JpaRepository)"]
+    end
+
+    subgraph "Database"
+        DB["H2 / PostgreSQL<br/>account_registrations"]
+    end
+
+    Mobile --> POST
+    Mobile --> GET
+    Web --> POST
+    Web --> GET
+
+    POST --> Service
+    GET --> Service
+    Service --> Impl
+
+    Impl --> Valid
+    Impl --> Exception
+
+    Impl --> Repo
+    Repo --> DB

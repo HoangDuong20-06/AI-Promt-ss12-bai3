@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: ekyc-api
+
+  # Cấu hình H2 Database cho môi trường phát triển
+  datasource:
+    url: jdbc:h2:mem:ekyc_db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Cấu hình JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: update          # Tự động tạo bảng từ Entity
+    show-sql: true               # Hiển thị SQL log
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # Cho phép truy cập H2 Console qua trình duyệt (dev only)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# Logging
+logging:
+  level:
+    com.abcbank.ekyc: DEBUG
+    org.springframework.web: INFO
